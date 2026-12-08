@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>壹品整装 · 佛山透明整装</title>
+  <link rel="stylesheet" href="./assets/app.css?v=1796721749" />
+</head>
+<body class="min-h-screen bg-[#F7F5F2] text-[#1C1917] antialiased">
+  <div id="root"></div>
+  <script>
+  (function() {
+    var PREFIXES = ['/brand/', '/home/', '/inspections/', '/cases/', '/remodel/', '/logo.png'];
+    var CDN = 'https://fastly.jsdelivr.net/gh/yyyiouuu1-glitch/yipin-preview@gh-pages';
+    function rewritePath(v) {
+      if (typeof v !== 'string') return v;
+      for (var i = 0; i < PREFIXES.length; i++) {
+        if (v === PREFIXES[i] || v.indexOf(PREFIXES[i]) === 0) {
+          return CDN + v;
+        }
+      }
+      return v;
+    }
+    var imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (imgDesc && imgDesc.set) {
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        enumerable: imgDesc.enumerable,
+        get: function() { return imgDesc.get.call(this); },
+        set: function(v) { imgDesc.set.call(this, rewritePath(v)); }
+      });
+    }
+    var origSetAttr = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function(name, value) {
+      if (name === 'src' && typeof value === 'string') {
+        value = rewritePath(value);
+      }
+      return origSetAttr.call(this, name, value);
+    };
+    window.addEventListener('error', function(e) {
+      var el = e && e.target;
+      if (el && el.tagName === 'IMG' && el.src && el.src.indexOf(CDN) === 0 && !el.dataset.fb) {
+        el.dataset.fb = '1';
+        var rel = '.' + el.src.slice(CDN.length);
+        if (imgDesc && imgDesc.set) imgDesc.set.call(el, rel);
+        else el.src = rel;
+      }
+    }, true);
+    var origFetch = window.fetch;
+    window.fetch = function(input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (url.indexOf('/api/') === 0) {
+        return Promise.resolve(new Response(JSON.stringify({ ok: false, demo: true }), {
+          status: 404,
+          headers: { 'Content-Type': 'application/json' }
+        }));
+      }
+      return origFetch.apply(this, arguments);
+    };
+  })();
+  </script>
+  <script src="./assets/app.js?v=1796721749"></script>
+</body>
+</html>
