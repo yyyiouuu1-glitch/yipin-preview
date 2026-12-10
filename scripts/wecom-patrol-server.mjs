@@ -23,7 +23,10 @@ const WECOM_API = "https://qyapi.weixin.qq.com/cgi-bin";
 let tokenCache = { token: "", expiresAt: 0 };
 
 function maskUnit(raw = "") {
-  return String(raw).replace(/(\d{1,2})(\d{2})(?!\d)/g, (_, a, b) => `${a}${"*".repeat(b.length)}`);
+  if (!raw) return "";
+  let out = String(raw).replace(/\d+\s*[楼层Ff]\s*\d*\s*[室房号]?/g, "****");
+  out = out.replace(/(?<!\d)(?:\d{3,4}|\d{1,2}\*{2}|\*{2}\d{1,2})(?!\d)/g, "****");
+  return out.replace(/(\*{4}\s*){2,}/g, "**** ").replace(/\s+/g, " ").trim();
 }
 
 function formatYmd(sec) {
