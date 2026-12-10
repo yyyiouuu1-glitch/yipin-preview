@@ -160,7 +160,7 @@ async function syncOnce() {
     const fileIds = pickFiles(contents);
 
     const photos = [];
-    for (let i = 0; i < Math.min(fileIds.length, 6); i += 1) {
+    for (let i = 0; i < Math.min(fileIds.length, 18); i += 1) {
       const url = await downloadPhoto(token, fileIds[i], `${uuid.slice(0, 12)}-${i + 1}`);
       if (url) photos.push(url);
     }
