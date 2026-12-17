@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>壹品整装 · 佛山透明整装</title>
-  <link rel="stylesheet" href="./assets/app.css?v=1797496938" />
+  <link rel="stylesheet" href="./assets/app.css?v=1797500329" />
 </head>
 <body class="min-h-screen bg-[#F7F5F2] text-[#1C1917] antialiased">
   <div id="root"></div>
@@ -334,6 +334,7 @@
         liveStartHour: c.liveStartHour || 8,
         liveEndHour: c.liveEndHour || 18,
         liveEndMinute: c.liveEndMinute != null ? c.liveEndMinute : 30,
+        allDayOpen: true,
         presetIndex: c.presetIndex || 1,
         isMainOwner: isMain,
         familyPhones: isMain && Array.isArray(c.familyPhones) ? c.familyPhones.slice() : [],
@@ -356,8 +357,9 @@
         liveStartHour: c.liveStartHour || 8,
         liveEndHour: c.liveEndHour || 18,
         liveEndMinute: c.liveEndMinute != null ? c.liveEndMinute : 30,
+        allDayOpen: true,
         coverUrl: c.coverUrl,
-        trialMaxSeconds: 30
+        trialMaxSeconds: 180
       };
     }
 
@@ -811,6 +813,6 @@
   })();
 
   </script>
-  <script src="./assets/app.js?v=1797496938"></script>
+  <script src="./assets/app.js?v=1797500329"></script>
 </body>
 </html>
