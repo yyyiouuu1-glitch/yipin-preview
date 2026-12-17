@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>壹品整装 · 佛山透明整装</title>
-  <link rel="stylesheet" href="./assets/app.css?v=1797493938" />
+  <link rel="stylesheet" href="./assets/app.css?v=1797496177" />
 </head>
 <body class="min-h-screen bg-[#F7F5F2] text-[#1C1917] antialiased">
   <div id="root"></div>
@@ -495,6 +495,65 @@
         }, 400);
       }
 
+      if (path === '/api/cameras/shares') {
+        var SHARES_KEY = 'yipin_gh_preview_shares_v1';
+        var loadShares = function() {
+          try { var s = JSON.parse(localStorage.getItem(SHARES_KEY) || '[]'); return Array.isArray(s) ? s : []; } catch (e) { return []; }
+        };
+        var saveShares = function(arr) { try { localStorage.setItem(SHARES_KEY, JSON.stringify(arr)); } catch (e) {} };
+        if (method === 'GET') {
+          return jsonRes({ ok: true, data: loadShares() });
+        }
+        if (method === 'POST') {
+          var camsS = loadCams();
+          var targetS = null;
+          for (var si = 0; si < camsS.length; si++) {
+            if (camsS[si].id === body.cameraId) { targetS = camsS[si]; break; }
+          }
+          if (!targetS) return jsonRes({ ok: false, error: '该工地当前无在役设备' }, 404);
+          var tok = 'shr' + String(Date.now()).slice(-7);
+          var linkRec = {
+            token: tok,
+            cameraId: targetS.id,
+            siteId: targetS.siteId,
+            communityName: targetS.communityName,
+            district: targetS.district,
+            unitMasked: targetS.unitMasked,
+            siteStage: targetS.siteStage,
+            coverUrl: targetS.coverUrl,
+            creatorRole: 'owner',
+            creatorId: demoPhone,
+            creatorName: targetS.communityName + ' 业主',
+            creatorPhoneMasked: maskPhone(demoPhone),
+            status: 'active',
+            expiresAt: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
+            viewCount: 0,
+            viewerCount: 0,
+            isExpired: false,
+            sharePath: '/share/camera/' + tok,
+            createdAt: new Date().toISOString(),
+            revokedAt: null
+          };
+          var allS = loadShares();
+          allS.unshift(linkRec);
+          saveShares(allS);
+          return jsonRes({ ok: true, data: linkRec });
+        }
+      }
+
+      var shareTokMatch = path.match(/^\/api\/cameras\/shares\/([^/]+)$/);
+      if (shareTokMatch && method === 'DELETE') {
+        var SHARES_KEY_D = 'yipin_gh_preview_shares_v1';
+        var tokD = decodeURIComponent(shareTokMatch[1]);
+        var listD = [];
+        try { listD = JSON.parse(localStorage.getItem(SHARES_KEY_D) || '[]'); } catch (e) {}
+        for (var di = 0; di < listD.length; di++) {
+          if (listD[di].token === tokD) listD[di].status = 'revoked';
+        }
+        try { localStorage.setItem(SHARES_KEY_D, JSON.stringify(listD)); } catch (e) {}
+        return jsonRes({ ok: true });
+      }
+
       var camMatch = path.match(/^\/api\/cameras\/([^/]+)\/([a-z-]+)$/);
       if (camMatch) {
         var camId = decodeURIComponent(camMatch[1]);
@@ -511,7 +570,7 @@
         var targetCam = camsList[camIdx];
 
         if (action === 'play-token' && method === 'POST') {
-          var isGuest = body.viewerType === 'showcase_guest' || body.viewerType === 'tv_wall';
+          var isGuest = body.viewerType === 'showcase_guest' || body.viewerType === 'share_guest' || body.viewerType === 'tv_wall';
           return jsonRes({
             ok: true,
             mode: 'demo_sandbox',
@@ -525,8 +584,10 @@
             streamUrls: { subLive: '', hdLive: '', sdReplay: '' },
             defaultStreamType: 'sub',
             allowPtz: !isGuest,
+            allowSound: !isGuest,
+            allowTalk: !isGuest,
             audioMuted: true,
-            maxWatchSeconds: body.viewerType === 'showcase_guest' ? 30 : 180,
+            maxWatchSeconds: 180,
             presetIndex: targetCam.presetIndex || 1,
             maskedLabel: (targetCam.communityName || '待绑定工地') + ' · ' + (targetCam.unitMasked || '****'),
             coverUrl: targetCam.coverUrl || '/inspections/qifuhujing-1.jpg',
@@ -750,6 +811,6 @@
   })();
 
   </script>
-  <script src="./assets/app.js?v=1797493938"></script>
+  <script src="./assets/app.js?v=1797496177"></script>
 </body>
 </html>
