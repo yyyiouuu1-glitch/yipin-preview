@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>壹品整装 · 佛山透明整装</title>
-  <link rel="stylesheet" href="./assets/app.css?v=1797500329" />
+  <link rel="stylesheet" href="./assets/app.css?v=1797526467" />
 </head>
 <body class="min-h-screen bg-[#F7F5F2] text-[#1C1917] antialiased">
   <div id="root"></div>
@@ -784,6 +784,76 @@
         return jsonRes({ ok: true, previewSandbox: true });
       }
 
+      if (path === '/api/visitors') {
+        if (method === 'POST') return jsonRes({ ok: true, previewSandbox: true });
+        return jsonRes({
+          ok: true,
+          data: [
+            {
+              id: 'vis-demo-1',
+              visitorSid: 'vis_demo',
+              staffUid: 'SALES01',
+              staffName: '顾问',
+              pageLabel: '查看佛山真实在施工地 · 浏览首页与全屋案例',
+              durationSec: 42,
+              hasSubmittedPhone: false,
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+              viewCount: 3
+            }
+          ]
+        });
+      }
+
+      if (path === '/api/leads/pool') {
+        if (method === 'POST') return jsonRes({ ok: true, remainingToday: 4 });
+        return jsonRes({ ok: true, data: [], dailyLimit: 5, usedToday: 0, remainingToday: 5 });
+      }
+
+      if (path === '/api/handoff') {
+        if (method === 'GET') {
+          return jsonRes({
+            ok: true,
+            todos: [
+              {
+                id: 'ho-demo-1',
+                type: 'contract_to_camera_prep',
+                title: '备一台云工地摄像头并准备主材下单',
+                description: '保利天珺 3栋**** 已签合同，请备好 1 台已自检摄像头供开工当天安装。',
+                customerName: '陈先生',
+                customerPhoneMasked: '138****8866',
+                communityName: '保利天珺',
+                fromDept: '财务部',
+                toDept: 'material_dept',
+                toDeptLabel: '材料部',
+                assigneeUid: 'MAT01',
+                assigneeName: '黎主管（材料部）',
+                status: 'accepted',
+                createdAt: new Date().toISOString()
+              }
+            ],
+            receipts: [
+              {
+                id: 'rcpt-demo-1',
+                customerName: '陈先生',
+                customerPhone: '13800138866',
+                customerPhoneMasked: '138****8866',
+                communityName: '保利天珺',
+                stageLabel: '三期工程款 28%（对公转账）',
+                paymentMethod: 'bank_transfer',
+                amountYuan: 39200,
+                transferVoucherText: '对公回单流水号：CCB2026121700891',
+                status: 'pending_verify',
+                submittedBy: '客户小程序上传',
+                submittedAt: new Date().toISOString()
+              }
+            ],
+            rewards: []
+          });
+        }
+        return jsonRes({ ok: true, previewSandbox: true });
+      }
+
       return jsonRes({ ok: false, demo: true }, 404);
     }
 
@@ -813,6 +883,6 @@
   })();
 
   </script>
-  <script src="./assets/app.js?v=1797500329"></script>
+  <script src="./assets/app.js?v=1797526467"></script>
 </body>
 </html>
