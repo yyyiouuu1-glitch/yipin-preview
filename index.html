@@ -4,14 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>壹品整装 · 佛山透明整装</title>
-  <link rel="stylesheet" href="./assets/app.css?v=1797493320" />
+  <link rel="stylesheet" href="./assets/app.css?v=1797493938" />
 </head>
 <body class="min-h-screen bg-[#F7F5F2] text-[#1C1917] antialiased">
   <div id="root"></div>
   <script>
+
   (function() {
     var PREFIXES = ['/brand/', '/home/', '/inspections/', '/cases/', '/remodel/', '/logo.png'];
-    var isGhPages = /(^|\.)github\.io$/i.test(window.location.hostname || '');
+    var host = (window.location.hostname || '').toLowerCase();
+    var isGhPages = /(^|\.)github\.io$/.test(host);
     var CDN = isGhPages ? 'https://fastly.jsdelivr.net/gh/yyyiouuu1-glitch/yipin-preview@gh-pages' : '.';
     function rewritePath(v) {
       if (typeof v !== 'string') return v;
@@ -47,19 +49,707 @@
         else el.src = rel;
       }
     }, true);
+
+    var CAMS_KEY = 'yipin_gh_preview_cams_v1';
+    var CHECKS_KEY = 'yipin_gh_preview_checks_v1';
+    var POINTS_KEY = 'yipin_gh_preview_points_v1';
+
+    function maskPhone(p) {
+      var c = String(p || '').replace(/[\s-]/g, '');
+      if (!/^1\d{10}$/.test(c)) return c ? '***' : '';
+      return c.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+    }
+
+    function maskUnit(u) {
+      var s = String(u || '').trim();
+      if (!s) return '****';
+      return s.replace(/\d+\s*[楼层Ff]\s*\d*\s*[室房号]?/g, '****').replace(/(?<!\d)\d{3,4}(?!\d)/g, '****').trim() || '****';
+    }
+
+    function seedCams() {
+      var now = new Date().toISOString();
+      var earlier = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
+      return [
+        {
+          id: 'cam-001',
+          assetCode: 'YP-CAM-001',
+          deviceSerial: 'K86009001',
+          channelNo: 1,
+          model: 'H6c-4MP',
+          networkType: 'wifi',
+          iccid: '',
+          status: 'active',
+          onlineStatus: 'online',
+          lastOnlineAt: now,
+          offlineSinceAt: null,
+          lastSelfCheckAt: earlier,
+          siteId: 'job-baoli-01',
+          communityName: '保利天珺',
+          district: '禅城区奇槎板块',
+          unitMasked: '3栋 ****',
+          siteStage: '木工阶段',
+          stageEnteredAt: now,
+          ownerPhone: '13800138866',
+          familyPhones: ['13900139866'],
+          foremanUid: 'ENG01',
+          foremanName: '何海林',
+          foremanPhone: '13800138030',
+          qcUid: 'QC01',
+          qcName: '梁超凡',
+          liveStartHour: 8,
+          liveEndHour: 18,
+          liveEndMinute: 30,
+          presetIndex: 1,
+          isPublicShowcase: false,
+          pointsRewardedSiteId: null,
+          totalWatchMinutesMonth: 46,
+          coverUrl: '/inspections/qifuhujing-1.jpg',
+          boundBy: '黎主管',
+          boundAt: earlier,
+          unboundAt: null,
+          createdAt: earlier,
+          updatedAt: now
+        },
+        {
+          id: 'cam-002',
+          assetCode: 'YP-CAM-002',
+          deviceSerial: 'K86009002',
+          channelNo: 1,
+          model: 'H8c-4G',
+          networkType: '4g',
+          iccid: '898604A8102680090024',
+          status: 'active',
+          onlineStatus: 'online',
+          lastOnlineAt: now,
+          offlineSinceAt: null,
+          lastSelfCheckAt: earlier,
+          siteId: 'job-jinke-02',
+          communityName: '佛山金科城',
+          district: '顺德区大良街道',
+          unitMasked: '8栋 ****',
+          siteStage: '水电阶段',
+          stageEnteredAt: now,
+          ownerPhone: '13800138999',
+          familyPhones: [],
+          foremanUid: 'ENG01',
+          foremanName: '何海林',
+          foremanPhone: '13800138030',
+          qcUid: 'QC01',
+          qcName: '梁超凡',
+          liveStartHour: 8,
+          liveEndHour: 18,
+          liveEndMinute: 30,
+          presetIndex: 1,
+          isPublicShowcase: true,
+          pointsRewardedSiteId: 'job-jinke-02',
+          totalWatchMinutesMonth: 112,
+          coverUrl: '/inspections/tianxihuayuan-6.jpg',
+          boundBy: '黎主管',
+          boundAt: earlier,
+          unboundAt: null,
+          createdAt: earlier,
+          updatedAt: now
+        },
+        {
+          id: 'cam-003',
+          assetCode: 'YP-CAM-003',
+          deviceSerial: 'K86009003',
+          channelNo: 1,
+          model: 'H6c-4MP',
+          networkType: 'wifi',
+          iccid: '',
+          status: 'ready',
+          onlineStatus: 'online',
+          lastOnlineAt: now,
+          offlineSinceAt: null,
+          lastSelfCheckAt: now,
+          siteId: '',
+          communityName: '',
+          district: '',
+          unitMasked: '',
+          siteStage: '',
+          stageEnteredAt: null,
+          ownerPhone: '',
+          familyPhones: [],
+          foremanUid: '',
+          foremanName: '',
+          foremanPhone: '',
+          qcUid: '',
+          qcName: '',
+          liveStartHour: 8,
+          liveEndHour: 18,
+          liveEndMinute: 30,
+          presetIndex: 1,
+          isPublicShowcase: false,
+          pointsRewardedSiteId: null,
+          totalWatchMinutesMonth: 0,
+          coverUrl: '/inspections/shimaowangde-6.jpg',
+          boundBy: '',
+          boundAt: null,
+          unboundAt: null,
+          createdAt: earlier,
+          updatedAt: now
+        },
+        {
+          id: 'cam-004',
+          assetCode: 'YP-CAM-004',
+          deviceSerial: 'K86009004',
+          channelNo: 1,
+          model: 'H8c-4G',
+          networkType: '4g',
+          iccid: '898604A8102680090048',
+          status: 'idle',
+          onlineStatus: 'online',
+          lastOnlineAt: now,
+          offlineSinceAt: null,
+          lastSelfCheckAt: null,
+          siteId: '',
+          communityName: '',
+          district: '',
+          unitMasked: '',
+          siteStage: '',
+          stageEnteredAt: null,
+          ownerPhone: '',
+          familyPhones: [],
+          foremanUid: '',
+          foremanName: '',
+          foremanPhone: '',
+          qcUid: '',
+          qcName: '',
+          liveStartHour: 8,
+          liveEndHour: 18,
+          liveEndMinute: 30,
+          presetIndex: 1,
+          isPublicShowcase: false,
+          pointsRewardedSiteId: null,
+          totalWatchMinutesMonth: 0,
+          coverUrl: '/inspections/meiguimingyuan-5.jpg',
+          boundBy: '',
+          boundAt: null,
+          unboundAt: null,
+          createdAt: earlier,
+          updatedAt: now
+        }
+      ];
+    }
+
+    function loadCams() {
+      try {
+        var raw = localStorage.getItem(CAMS_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      var s = seedCams();
+      saveCams(s);
+      return s;
+    }
+
+    function saveCams(list) {
+      try { localStorage.setItem(CAMS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadChecks() {
+      try {
+        var raw = localStorage.getItem(CHECKS_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveChecks(list) {
+      try { localStorage.setItem(CHECKS_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) {}
+    }
+
+    function loadPoints(phone) {
+      var clean = String(phone || '13800138866').replace(/\D/g, '') || '13800138866';
+      try {
+        var raw = localStorage.getItem(POINTS_KEY);
+        if (raw) {
+          var all = JSON.parse(raw);
+          if (all && all[clean]) return all[clean];
+        }
+      } catch (e) {}
+      return {
+        ownerPhone: clean,
+        balance: 3800,
+        items: [
+          {
+            id: 'pt-init-1',
+            ownerPhone: clean,
+            delta: 3800,
+            reason: '老友记初始积分享受福利（含签约/互动礼遇）',
+            refSiteId: 'job-baoli-01',
+            createdAt: new Date().toISOString()
+          }
+        ]
+      };
+    }
+
+    function savePoints(acct) {
+      try {
+        var raw = localStorage.getItem(POINTS_KEY);
+        var all = raw ? JSON.parse(raw) : {};
+        all[acct.ownerPhone] = acct;
+        localStorage.setItem(POINTS_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    function toStaffDTO(c) {
+      var copy = {};
+      for (var k in c) {
+        if (Object.prototype.hasOwnProperty.call(c, k)) {
+          if (k === 'ownerPhone' || k === 'familyPhones' || k === 'validateCode' || k === 'unitRaw') continue;
+          copy[k] = c[k];
+        }
+      }
+      copy.hasValidateCode = true;
+      copy.ownerPhoneMasked = maskPhone(c.ownerPhone);
+      copy.familyCount = Array.isArray(c.familyPhones) ? c.familyPhones.length : 0;
+      return copy;
+    }
+
+    function toOwnerDTO(c, viewerPhone) {
+      var clean = String(viewerPhone || '').replace(/\D/g, '');
+      var isMain = c.ownerPhone === clean;
+      return {
+        id: c.id,
+        assetCode: c.assetCode,
+        deviceSerial: c.deviceSerial,
+        channelNo: c.channelNo || 1,
+        model: c.model,
+        networkType: c.networkType,
+        onlineStatus: c.onlineStatus,
+        siteId: c.siteId,
+        communityName: c.communityName,
+        district: c.district,
+        unitMasked: c.unitMasked || '****',
+        siteStage: c.siteStage,
+        foremanName: c.foremanName,
+        qcName: c.qcName,
+        liveStartHour: c.liveStartHour || 8,
+        liveEndHour: c.liveEndHour || 18,
+        liveEndMinute: c.liveEndMinute != null ? c.liveEndMinute : 30,
+        presetIndex: c.presetIndex || 1,
+        isMainOwner: isMain,
+        familyPhones: isMain && Array.isArray(c.familyPhones) ? c.familyPhones.slice() : [],
+        isPublicShowcase: Boolean(c.isPublicShowcase),
+        pointsRewardedForCurrentSite: Boolean(c.siteId && c.pointsRewardedSiteId === c.siteId),
+        coverUrl: c.coverUrl,
+        boundAt: c.boundAt
+      };
+    }
+
+    function toPublicDTO(c) {
+      return {
+        id: c.id,
+        assetCode: c.assetCode,
+        communityName: c.communityName,
+        district: c.district,
+        unitMasked: c.unitMasked || '****',
+        siteStage: c.siteStage,
+        onlineStatus: c.onlineStatus,
+        liveStartHour: c.liveStartHour || 8,
+        liveEndHour: c.liveEndHour || 18,
+        liveEndMinute: c.liveEndMinute != null ? c.liveEndMinute : 30,
+        coverUrl: c.coverUrl,
+        trialMaxSeconds: 30
+      };
+    }
+
+    function jsonRes(obj, status) {
+      return new Response(JSON.stringify(obj), {
+        status: status || 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    function readHeader(input, init, key) {
+      var target = key.toLowerCase();
+      var hdrs = (init && init.headers) || (typeof Request !== 'undefined' && input instanceof Request && input.headers);
+      if (!hdrs) return '';
+      if (typeof hdrs.get === 'function') return hdrs.get(key) || hdrs.get(target) || '';
+      for (var k in hdrs) {
+        if (Object.prototype.hasOwnProperty.call(hdrs, k) && k.toLowerCase() === target) {
+          return String(hdrs[k] || '');
+        }
+      }
+      return '';
+    }
+
+    function readJsonBody(init) {
+      try {
+        if (init && typeof init.body === 'string') return JSON.parse(init.body);
+      } catch (e) {}
+      return {};
+    }
+
+    function handlePreviewApi(url, input, init) {
+      var method = ((init && init.method) || (typeof Request !== 'undefined' && input instanceof Request && input.method) || 'GET').toUpperCase();
+      var parsedUrl;
+      try { parsedUrl = new URL(url, window.location.origin); } catch (e) { return jsonRes({ ok: false, demo: true }, 404); }
+      var path = parsedUrl.pathname;
+      var body = readJsonBody(init);
+      var demoPhone = (readHeader(input, init, 'x-demo-phone') || '13800138866').replace(/\D/g, '') || '13800138866';
+
+      if (path === '/api/cameras' && method === 'GET') {
+        var scope = parsedUrl.searchParams.get('scope') || 'public';
+        var cams = loadCams();
+        if (scope === 'public' || scope === 'tv-wall') {
+          return jsonRes({
+            ok: true,
+            scope: scope,
+            data: cams.filter(function(c) { return c.status === 'active' && c.isPublicShowcase; }).map(toPublicDTO)
+          });
+        }
+        if (scope === 'my') {
+          var found = null;
+          for (var i = 0; i < cams.length; i++) {
+            var c = cams[i];
+            if (c.status === 'active' && (c.ownerPhone === demoPhone || (Array.isArray(c.familyPhones) && c.familyPhones.indexOf(demoPhone) >= 0))) {
+              found = c;
+              break;
+            }
+          }
+          if (!found) return jsonRes({ ok: true, scope: 'my', matched: false, data: null });
+          return jsonRes({ ok: true, scope: 'my', matched: true, data: toOwnerDTO(found, demoPhone) });
+        }
+        if (scope === 'staff') {
+          return jsonRes({
+            ok: true,
+            scope: 'staff',
+            data: cams.map(toStaffDTO),
+            recentChecks: loadChecks()
+          });
+        }
+      }
+
+      if (path === '/api/cameras' && method === 'POST') {
+        var camsAdd = loadCams();
+        var nowAdd = new Date().toISOString();
+        var nextNum = camsAdd.length + 1;
+        var assetCode = (body.assetCode || ('YP-CAM-' + String(nextNum).padStart(3, '0'))).toUpperCase();
+        var serial = (body.deviceSerial || ('K86009' + String(nextNum).padStart(3, '0'))).toUpperCase();
+        var createdCam = {
+          id: 'cam-' + String(Date.now()).slice(-6),
+          assetCode: assetCode,
+          deviceSerial: serial,
+          channelNo: 1,
+          model: body.model || 'H8c-4G',
+          networkType: body.networkType === 'wifi' ? 'wifi' : '4g',
+          iccid: body.iccid || '',
+          status: 'idle',
+          onlineStatus: 'online',
+          lastOnlineAt: nowAdd,
+          offlineSinceAt: null,
+          lastSelfCheckAt: null,
+          siteId: '',
+          communityName: '',
+          district: '',
+          unitMasked: '',
+          siteStage: '',
+          stageEnteredAt: null,
+          ownerPhone: '',
+          familyPhones: [],
+          foremanUid: '',
+          foremanName: '',
+          foremanPhone: '',
+          qcUid: '',
+          qcName: '',
+          liveStartHour: 8,
+          liveEndHour: 18,
+          liveEndMinute: 30,
+          presetIndex: 1,
+          isPublicShowcase: false,
+          pointsRewardedSiteId: null,
+          totalWatchMinutesMonth: 0,
+          coverUrl: '/inspections/meiguimingyuan-5.jpg',
+          boundBy: '',
+          boundAt: null,
+          unboundAt: null,
+          createdAt: nowAdd,
+          updatedAt: nowAdd
+        };
+        camsAdd.unshift(createdCam);
+        saveCams(camsAdd);
+        return jsonRes({ ok: true, camera: toStaffDTO(createdCam) });
+      }
+
+      if (path === '/api/cameras/todos') {
+        return jsonRes({ ok: true, openCount: 0, data: [] });
+      }
+
+      if (path === '/api/cameras/cron/health' && method === 'POST') {
+        return jsonRes({ ok: true, scannedCount: loadCams().length, autoResolvedTodos: 0 });
+      }
+
+      if (path === '/api/cameras/sync-ezviz') {
+        if (method === 'GET') return jsonRes({ ok: true, ezvizLiveConfigured: false });
+        return jsonRes({
+          ok: false,
+          error: '当前为静态预览页，部署至 Node 服务器并配置 EZVIZ_APP_KEY 后即可一键同步萤石真机'
+        }, 400);
+      }
+
+      var camMatch = path.match(/^\/api\/cameras\/([^/]+)\/([a-z-]+)$/);
+      if (camMatch) {
+        var camId = decodeURIComponent(camMatch[1]);
+        var action = camMatch[2];
+        var camsList = loadCams();
+        var camIdx = -1;
+        for (var j = 0; j < camsList.length; j++) {
+          if (camsList[j].id === camId || camsList[j].assetCode === camId) {
+            camIdx = j;
+            break;
+          }
+        }
+        if (camIdx === -1) return jsonRes({ ok: false, error: '摄像头不存在' }, 404);
+        var targetCam = camsList[camIdx];
+
+        if (action === 'play-token' && method === 'POST') {
+          var isGuest = body.viewerType === 'showcase_guest' || body.viewerType === 'tv_wall';
+          return jsonRes({
+            ok: true,
+            mode: 'demo_sandbox',
+            ezvizLiveConnected: false,
+            viewerRole: body.viewerType === 'showcase_guest' ? 'showcase_guest' : (body.viewerType === 'tv_wall' ? 'tv_wall' : 'owner'),
+            playerLayer: 'web_ezuikit',
+            wxPluginAppId: 'wxf2b3a0262975d8c2',
+            deviceSerial: targetCam.deviceSerial,
+            channelNo: targetCam.channelNo || 1,
+            accessToken: 'preview-sandbox',
+            streamUrls: { subLive: '', hdLive: '', sdReplay: '' },
+            defaultStreamType: 'sub',
+            allowPtz: !isGuest,
+            audioMuted: true,
+            maxWatchSeconds: body.viewerType === 'showcase_guest' ? 30 : 180,
+            presetIndex: targetCam.presetIndex || 1,
+            maskedLabel: (targetCam.communityName || '待绑定工地') + ' · ' + (targetCam.unitMasked || '****'),
+            coverUrl: targetCam.coverUrl || '/inspections/qifuhujing-1.jpg',
+            liveWindowLabel: '08:00-18:30',
+            message: '现场画面预览模式已就绪',
+            expiresAt: new Date(Date.now() + 3600 * 1000).toISOString()
+          });
+        }
+
+        if (action === 'ptz' && method === 'POST') {
+          return jsonRes({
+            ok: true,
+            message: body.action === 'preset1' ? '已回正全景主视角' : '视角微调已生效'
+          });
+        }
+
+        if (action === 'watch-ping' && method === 'POST') {
+          targetCam.totalWatchMinutesMonth = (targetCam.totalWatchMinutesMonth || 0) + (Number(body.minutes) || 1);
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          return jsonRes({ ok: true });
+        }
+
+        if (action === 'family-showcase' && method === 'POST') {
+          var nextPhones = Array.isArray(body.familyPhones) ? body.familyPhones.slice(0, 3) : targetCam.familyPhones;
+          var nextShowcase = Boolean(body.isPublicShowcase);
+          targetCam.familyPhones = nextPhones;
+          targetCam.isPublicShowcase = nextShowcase;
+          var pointsGranted = 0;
+          var acct = loadPoints(targetCam.ownerPhone || demoPhone);
+          if (nextShowcase && targetCam.siteId && targetCam.pointsRewardedSiteId !== targetCam.siteId) {
+            targetCam.pointsRewardedSiteId = targetCam.siteId;
+            pointsGranted = 2000;
+            acct.balance += 2000;
+            acct.items.unshift({
+              id: 'pt-' + String(Date.now()).slice(-6),
+              ownerPhone: acct.ownerPhone,
+              delta: 2000,
+              reason: '首次开启同小区匿名云样板间奖励（' + targetCam.communityName + '）',
+              refSiteId: targetCam.siteId,
+              createdAt: new Date().toISOString()
+            });
+            savePoints(acct);
+          }
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          return jsonRes({
+            ok: true,
+            camera: toOwnerDTO(targetCam, demoPhone),
+            pointsGranted: pointsGranted,
+            currentBalance: acct.balance
+          });
+        }
+
+        if (action === 'self-check' && method === 'POST') {
+          var simMissing = Boolean(body.simulateFaults && body.simulateFaults.simulateMissingSd);
+          var passedAll = !simMissing;
+          var nowChk = new Date().toISOString();
+          var checkRec = {
+            id: 'chk-' + String(Date.now()).slice(-6),
+            cameraId: targetCam.id,
+            deviceSerial: targetCam.deviceSerial,
+            assetCode: targetCam.assetCode,
+            checkedByUid: 'MAT01',
+            checkedByName: '黎主管',
+            checkOnlineStream: true,
+            checkPtzPreset: true,
+            checkSdCard: !simMissing,
+            checkAlarmMuted: true,
+            checkAudioMuted: true,
+            passedAll: passedAll,
+            failReason: simMissing ? '未检测到本地存储卡，严禁带病出库' : '',
+            steps: [
+              { key: 'online_stream', label: '在线与实况拉流核验', passed: true, detail: '通道在线，500K 子码流试拉正常' },
+              { key: 'ptz_preset', label: '云台自检与预设位 1 归位', passed: true, detail: '云台左右/上下转动及预设位 1 归位正常' },
+              { key: 'sd_card', label: '本地存储卡在位核验', passed: !simMissing, detail: simMissing ? '未检测到存储卡，已拦截出库' : '存储卡状态正常，循环录像就绪' },
+              { key: 'alarm_muted', label: '声光告警与提示音静默', passed: true, detail: '已自动关闭移动侦测声光扰民告警' },
+              { key: 'audio_muted', label: '设备录音拾音开关关闭', passed: true, detail: '强制仅采集画面不录音，保护工地沟通隐私' }
+            ],
+            checkedAt: nowChk
+          };
+          if (passedAll) {
+            targetCam.status = 'ready';
+            targetCam.lastSelfCheckAt = nowChk;
+          } else {
+            targetCam.status = 'idle';
+          }
+          targetCam.updatedAt = nowChk;
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          var chks = loadChecks();
+          chks.unshift(checkRec);
+          saveChecks(chks);
+          return jsonRes({ ok: true, check: checkRec });
+        }
+
+        if (action === 'bind' && method === 'POST') {
+          if (targetCam.status !== 'ready') {
+            return jsonRes({ ok: false, error: '仅通过 5 项出库体检（ready）的设备可领用绑定工地' }, 409);
+          }
+          var cleanOwner = String(body.ownerPhone || '').replace(/\D/g, '');
+          if (!/^1[3-9]\d{9}$/.test(cleanOwner)) {
+            return jsonRes({ ok: false, error: '请填写有效的 11 位主业主手机号' }, 400);
+          }
+          var nowBind = new Date().toISOString();
+          targetCam.status = 'active';
+          targetCam.siteId = body.siteId || 'job-custom-01';
+          targetCam.communityName = body.communityName || '保利海德';
+          targetCam.district = body.district || '顺德区乐从镇';
+          targetCam.unitMasked = maskUnit(body.unitRaw || '1栋 ****');
+          targetCam.siteStage = body.siteStage || '开工准备';
+          targetCam.stageEnteredAt = nowBind;
+          targetCam.ownerPhone = cleanOwner;
+          targetCam.familyPhones = [];
+          targetCam.foremanName = '何海林';
+          targetCam.qcName = '梁超凡';
+          targetCam.boundBy = '工长/质检';
+          targetCam.boundAt = nowBind;
+          targetCam.updatedAt = nowBind;
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          return jsonRes({ ok: true, camera: toStaffDTO(targetCam) });
+        }
+
+        if (action === 'unbind' && method === 'POST') {
+          var nowUnbind = new Date().toISOString();
+          targetCam.status = 'idle';
+          targetCam.siteId = '';
+          targetCam.communityName = '';
+          targetCam.district = '';
+          targetCam.unitMasked = '';
+          targetCam.siteStage = '';
+          targetCam.ownerPhone = '';
+          targetCam.familyPhones = [];
+          targetCam.isPublicShowcase = false;
+          targetCam.pointsRewardedSiteId = null;
+          targetCam.unboundAt = nowUnbind;
+          targetCam.updatedAt = nowUnbind;
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          return jsonRes({ ok: true });
+        }
+
+        if (action === 'replace' && method === 'POST') {
+          var replId = body.replacementCameraId;
+          var replIdx = -1;
+          for (var r = 0; r < camsList.length; r++) {
+            if (camsList[r].id === replId) { replIdx = r; break; }
+          }
+          if (replIdx === -1 || camsList[replIdx].status !== 'ready') {
+            return jsonRes({ ok: false, error: '请选择一台体检合格的备用设备' }, 409);
+          }
+          var replCam = camsList[replIdx];
+          var nowRep = new Date().toISOString();
+          replCam.status = 'active';
+          replCam.siteId = targetCam.siteId;
+          replCam.communityName = targetCam.communityName;
+          replCam.district = targetCam.district;
+          replCam.unitMasked = targetCam.unitMasked;
+          replCam.siteStage = targetCam.siteStage;
+          replCam.stageEnteredAt = targetCam.stageEnteredAt;
+          replCam.ownerPhone = targetCam.ownerPhone;
+          replCam.familyPhones = targetCam.familyPhones;
+          replCam.foremanName = targetCam.foremanName;
+          replCam.qcName = targetCam.qcName;
+          replCam.isPublicShowcase = targetCam.isPublicShowcase;
+          replCam.pointsRewardedSiteId = targetCam.pointsRewardedSiteId;
+          replCam.boundAt = nowRep;
+          replCam.updatedAt = nowRep;
+
+          targetCam.status = 'maintenance';
+          targetCam.onlineStatus = 'offline';
+          targetCam.siteId = '';
+          targetCam.communityName = '';
+          targetCam.ownerPhone = '';
+          targetCam.familyPhones = [];
+          targetCam.isPublicShowcase = false;
+          targetCam.updatedAt = nowRep;
+
+          camsList[replIdx] = replCam;
+          camsList[camIdx] = targetCam;
+          saveCams(camsList);
+          return jsonRes({ ok: true });
+        }
+      }
+
+      if (path === '/api/points' && method === 'GET') {
+        return jsonRes({ ok: true, account: loadPoints(demoPhone) });
+      }
+
+      if ((path === '/api/leads' || path === '/api/erp/leads') && method === 'POST') {
+        return jsonRes({ ok: true, previewSandbox: true });
+      }
+
+      return jsonRes({ ok: false, demo: true }, 404);
+    }
+
     var origFetch = window.fetch;
     window.fetch = function(input, init) {
       var url = typeof input === 'string' ? input : (input && input.url) || '';
-      if (url.indexOf('/api/') === 0) {
-        return Promise.resolve(new Response(JSON.stringify({ ok: false, demo: true }), {
-          status: 404,
-          headers: { 'Content-Type': 'application/json' }
-        }));
+      var isApiCall = url.indexOf('/api/') === 0 || url.indexOf(window.location.origin + '/api/') === 0;
+      if (!isApiCall) {
+        return origFetch.apply(this, arguments);
       }
-      return origFetch.apply(this, arguments);
+      if (isGhPages) {
+        return Promise.resolve(handlePreviewApi(url, input, init));
+      }
+      return origFetch.apply(this, arguments).then(function(res) {
+        var ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.indexOf('application/json') !== -1) {
+          return res;
+        }
+        if (res.status === 404 || res.status === 405 || res.status === 501 || res.status === 502 || res.status === 503 || res.status === 504 || res.status === 200) {
+          return handlePreviewApi(url, input, init);
+        }
+        return res;
+      }).catch(function() {
+        return handlePreviewApi(url, input, init);
+      });
     };
   })();
+
   </script>
-  <script src="./assets/app.js?v=1797493320"></script>
+  <script src="./assets/app.js?v=1797493938"></script>
 </body>
 </html>
